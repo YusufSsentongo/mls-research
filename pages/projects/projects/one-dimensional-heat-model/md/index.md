@@ -8,6 +8,7 @@ category: "Example project"
 date: 2026-12-27
 author: Example content
 permalink: /projects/one-dimensional-heat-model/
+thumbnail: /pages/projects/projects/one-dimensional-heat-model/assets/images/thumbnail.svg
 ---
 
 This is an **example project outline**, not a project Yusuf has completed and not a report of computed or measured results. It demonstrates a practical structure for a small thermal-modeling study.
