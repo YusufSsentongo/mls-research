@@ -1,9 +1,3 @@
-<section class="page-hero wrap"><p class="eyebrow"><span class="eyebrow-dot"></span> Services / Focused support</p><h1>Make systems<br>work <em>together.</em></h1><p class="page-lede">Services support practical R&amp;D in embedded systems, machine control and AI integration.</p><div class="page-meta"><span>03 / SERVICES</span><span>Scoped case by case</span></div></section>
-<section class="wrap section-block"><div class="section-heading"><div><p class="eyebrow">Ways to work together</p><h2>Focused by design.</h2></div><p class="heading-aside">Each scope starts with a clear need, limits and agreed next step.</p></div><div class="service-grid">
-<article class="service-card"><span class="card-number">01 — EMBEDDED SYSTEMS</span><h3>Sensing and response</h3><p>Planning for resource-aware devices.</p><ul><li>Sensor and actuator choices</li><li>Firmware structure</li><li>Low-power concepts</li></ul></article>
-<article class="service-card"><span class="card-number">02 — MACHINE CONTROL</span><h3>Automation with context</h3><p>Ideas that connect logic to machines and operation.</p><ul><li>Control and sequencing</li><li>Machine interfaces</li><li>Feedback and interlocks</li></ul></article>
-<article class="service-card"><span class="card-number">03 — DATA &amp; AI</span><h3>Signals to decisions</h3><p>Exploratory review of data use and AI fit.</p><ul><li>Sensor-data concepts</li><li>Edge-AI feasibility</li><li>Condition monitoring</li></ul></article>
-<article class="service-card"><span class="card-number">04 — SYSTEMS</span><h3>Integration planning</h3><p>Practical thinking across existing equipment and new parts.</p><ul><li>Technical scoping</li><li>Modernization options</li><li>Test and handover plans</li></ul></article>
-</div></section>
-<section class="process-section"><div class="wrap two-col-section"><div><p class="eyebrow">A clear engagement</p><h2>Start small.<br>Agree the scope.</h2></div><div class="engagement-steps"><p><b>01 / Understand</b><span>Share the need and context.</span></p><p><b>02 / Scope</b><span>Agree a question and deliverable.</span></p><p><b>03 / Work</b><span>Take an appropriate next step.</span></p><p><b>04 / Review</b><span>Discuss findings and limits.</span></p></div></div></section>
-<section class="wrap closing-cta"><div><p class="eyebrow">A practical question</p><h2>See the research themes.</h2></div><a class="button button-dark" href="{{ '/research.html' | relative_url }}">Research <span aria-hidden="true">↗</span></a></section>
+# Services
+
+No services are currently listed.
