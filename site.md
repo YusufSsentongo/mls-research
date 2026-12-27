@@ -1,70 +1,57 @@
 ---
 layout: null
 permalink: /site-data/
+language: en
 site_name: MLS
 site_descriptor: Motion, Logic & Structure
 site_title: MLS — Motion, Logic & Structure
-site_description: Independent applied R&D across embedded, mechanical and intelligent systems.
+site_description: Personal research interests in mathematical and computational methods and physical systems.
 logo_label: MLS
 home_url: /
 skip_label: Skip to content
 main_nav_label: Main navigation
-footer_nav_label: Footer navigation
-footer_summary: Independent applied R&D across embedded, mechanical and intelligent systems.
-footer_note: Founder-led · Independent · Practice-led
-copyright: © MLS — Motion, Logic & Structure
 nav_items:
-  - label: Home
-    url: /
-    key: home
   - label: Research
     url: /research.html
     key: research
   - label: Projects
     url: /projects.html
     key: projects
-  - label: Services
-    url: /services.html
-    key: services
+  - label: NIO
+    url: /nio.html
+    key: nio
   - label: About
     url: /about.html
     key: about
   - label: Contact
     url: /contact.html
     key: contact
-footer_items:
-  - label: Research
-    url: /research.html
-  - label: Projects
-    url: /projects.html
-  - label: Services
-    url: /services.html
-  - label: About
-    url: /about.html
-  - label: Contact
-    url: /contact.html
-home_title: MLS — Motion, Logic & Structure
-home_description: Independent applied R&D across embedded, mechanical and intelligent systems.
+home_title: Ssentongo Yusuf — MLS
+home_description: Personal research in mathematical and computational methods and physical systems.
 research_title: Research — MLS
-research_description: Research themes across embedded, mechanical and intelligent systems.
+research_description: Theoretical and applied research interests in computation, thermal fluids and physical systems.
 projects_title: Projects — MLS
-projects_description: Published project notes from MLS.
+projects_description: Project notes from Motion, Logic & Structure.
+nio_title: NIO — Note, Idealize & Observe
+nio_description: Notes and ideas from Motion, Logic & Structure.
 services_title: Services — MLS
-services_description: Focused support for applied research and development.
+services_description: Services information from Motion, Logic & Structure.
 about_title: About — MLS
-about_description: About MLS, a founder-led solo practice in Uganda.
+about_description: About Ssentongo Yusuf and Motion, Logic & Structure.
 contact_title: Contact — MLS
-contact_description: Contact MLS.
-projects_heading: Project notes
-projects_intro: Published work and project notes.
-projects_empty_title: No project notes yet.
-projects_empty_text: No project notes are published yet.
-back_projects_label: Back to projects
-category_prefix: Category
-read_time_suffix: min read
-date_prefix: Published
-by_prefix: By
-default_author: MLS
-post_zip_label: Download project files
-contact_message: Contact details will be added soon.
+contact_description: Contact Ssentongo Yusuf.
+projects_empty_title: No project notes published
+projects_empty_text: Project notes will appear here when published.
+nio_empty_title: No notes published
+nio_empty_text: Notes and ideas will appear here when published.
+post_back_projects: Back to projects
+post_back_nio: Back to NIO
+post_category_label: Category
+post_reading_time_label: min read
+post_date_label: Published
+post_author_label: By
+post_default_author: Ssentongo Yusuf
+post_download_label: Download project files
+post_date_format: "%B %-d, %Y"
+post_card_date_format: "%b %-d, %Y"
 ---
