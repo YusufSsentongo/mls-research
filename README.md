@@ -12,7 +12,7 @@ A responsive, Markdown-driven Jekyll site for an independent, founder-led applie
 - `/projects.html` — automatically generated project index
 - `/projects/<slug>/` — individual project notes
 
-The shared visual style uses text branding and CSS-only neutral panels. It has no image assets, external fonts, external scripts or external services. The header remains in normal page flow.
+The shared visual style uses text branding and CSS-only neutral panels. It has no image assets, external fonts, external scripts or external services. The header stays visible while scrolling.
 
 ## Edit all site text
 
@@ -73,4 +73,4 @@ GitHub Pages uses native Jekyll with `baseurl: /mls-research`; no plugins or Jav
 
 With Ruby and Bundler available, run Jekyll from this directory using the GitHub Pages-compatible environment, then preview the generated `_site` output. A simple local static preview can also be served with `python3 -m http.server 8000`, but that does not apply the Jekyll templates or the `/mls-research` prefix.
 
-For publishing, copy these files into the site repository and let GitHub Pages build them with Jekyll. Do not include a `.nojekyll` file in the published root: Jekyll must process the Markdown, layouts and configuration. This local revision is not connected to or published on GitHub.
+For publishing, copy these files into the site repository and let GitHub Pages build them with Jekyll. Do not include a `.nojekyll` file in the published root: Jekyll must process the Markdown, layouts and configuration. Changes pushed to the main branch are published by GitHub Pages.
