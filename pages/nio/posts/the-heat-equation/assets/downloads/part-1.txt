@@ -1,0 +1,69 @@
+The heat equation is one of the canonical models of diffusion. It describes how temperature fields smooth out when energy is conducted through a stationary material. The same mathematical structure appears in diffusion of dissolved substances, probability, and many optimization and inverse problems. Its apparent simplicity is useful: assumptions can be stated plainly, exact solutions can test computations, and the consequences of boundary conditions can be seen directly.
+
+![Schematic of a conductive region, a temperature gradient, and a localized thermal profile spreading over time.](https://yusufssentongo.github.io/mls-research/pages/nio/posts/the-heat-equation/assets/images/illustration.svg)
+
+This article derives the model, explains its physical and mathematical meaning, develops representative analytical solutions, and gives practical guidance for computation. Unless stated otherwise, the central model is classical Fourier conduction in a fixed, homogeneous, isotropic material with constant properties. It is a continuum model, not a universal description of every heat-transfer process.
+
+## 1. From energy conservation to the PDE
+
+Let \(T(\mathbf{x},t)\) denote temperature at position \(\mathbf{x}\) and time \(t\) in a solid domain \(\Omega \subseteq \mathbb{R}^d\). Consider a small fixed control volume. The rate at which thermal energy stored in it changes equals net heat flowing into it plus any internal heat generation. In local form,
+
+$$
+\frac{\partial (\rho e)}{\partial t} + \nabla \cdot \mathbf{q} = \dot{Q},
+$$
+
+where \(\rho\) is mass density, \(e\) is internal energy per unit mass, \(\mathbf{q}\) is heat flux (energy per area per time, directed outward), and \(\dot{Q}\) is volumetric heat generation (energy per volume per time). This balance uses a fixed material with no bulk motion or mechanical work terms. For an incompressible solid over a temperature range in which heat capacity is effectively constant, changes in internal energy satisfy \(de \simeq c_p\,dT\). Fourier's constitutive law states that heat flows down the temperature gradient:
+
+$$
+\mathbf{q} = -k\nabla T,
+$$
+
+with thermal conductivity \(k>0\). Substituting it into the energy balance gives
+
+$$
+\rho c_p\frac{\partial T}{\partial t} = \nabla\cdot(k\nabla T)+\dot{Q}.
+$$
+
+If \(\rho\), \(c_p\), and \(k\) are constant, divide by the volumetric heat capacity \(\rho c_p\) and define thermal diffusivity
+
+$$
+\alpha = \frac{k}{\rho c_p}.
+$$
+
+Then
+
+$$
+\boxed{\frac{\partial T}{\partial t}=\alpha\nabla^2 T + s(\mathbf{x},t)},
+\qquad s=\frac{\dot{Q}}{\rho c_p}.
+$$
+
+Here \(\nabla^2\) is the Laplacian: in Cartesian coordinates it is \(\sum_{j=1}^{d}\partial^2/\partial x_j^2\). With no internal generation, \(s=0\) and the equation is the homogeneous heat equation. In one spatial dimension, the familiar form is \(T_t=\alpha T_{xx}\). The units provide a quick consistency check: \(\alpha\) has dimensions length squared per time, so \(\alpha T_{xx}\) has units temperature per time.
+
+For spatially varying conductivity, the divergence form \(\rho c_p T_t=\nabla\cdot(k\nabla T)+\dot Q\) should be retained; replacing it indiscriminately with \(\alpha(\mathbf{x})\nabla^2 T\) drops the term involving \(\nabla k\) and is generally wrong. If properties vary with temperature, the storage term and flux law can both become nonlinear. In a moving fluid, energy transport also includes advection, and a more complete energy equation is needed.
+
+### What the model assumes
+
+The derivation relies on local thermal equilibrium (a meaningful temperature at each continuum point), Fourier's law (flux responds instantaneously and linearly to a local gradient), fixed geometry, and a material description with suitable effective properties. It commonly assumes no phase change, no bulk motion, and no important radiative or mechanical energy terms. These assumptions are often excellent at engineering scales, but may fail at very short times or lengths, in porous or strongly heterogeneous media, during melting, or when convection is significant. The equation is a model whose validity depends on scale and material—not a substitute for checking those conditions.
+
+## 2. Geometry, initial data, and boundary conditions
+
+A heat equation is not a complete initial-boundary-value problem until its domain, initial temperature, and boundary behavior are specified. Let \(\Omega\) be the region occupied by the body and \(\partial\Omega\) its boundary. An initial condition is
+
+$$
+T(\mathbf{x},0)=T_0(\mathbf{x}),\qquad \mathbf{x}\in\Omega.
+$$
+
+It describes the state at the chosen start time. Boundary conditions describe how the body exchanges heat with its surroundings. For the constant-coefficient equation, common choices are:
+
+- **Prescribed temperature (Dirichlet):** \(T=T_b\) on a boundary portion. This idealizes contact with a large reservoir that maintains a known surface temperature.
+- **Prescribed normal heat flux (Neumann):** \(-k\,\partial T/\partial n=q_{\mathrm{out}}\), where \(\mathbf{n}\) points outward and \(q_{\mathrm{out}}=\mathbf{q}\cdot\mathbf{n}\). Insulation is the special case \(q_{\mathrm{out}}=0\). The sign follows from Fourier's law: positive outward flux corresponds to a temperature decreasing in the outward normal direction.
+- **Convection (Robin):** \(-k\,\partial T/\partial n=h(T_s-T_\infty)\), where \(T_s\) is surface temperature, \(T_\infty\) is ambient temperature, and \(h\) is a heat-transfer coefficient. The conductive outward flux at the surface is balanced by the convective loss to the fluid.
+
+Mixed conditions can be imposed on different portions of the boundary. In a finite body, the boundary's type strongly affects the long-time behavior. A body with prescribed fixed temperatures may approach a nonuniform steady profile; a perfectly insulated body with no source conserves its total thermal energy and, under ordinary connected-domain conditions, approaches its spatial mean. A Robin boundary can remove energy at a rate determined by the surface-to-fluid coupling.
+
+For a classical smooth solution, initial and boundary data should be compatible where they meet. For example, if the boundary temperature is fixed at \(T_b\) from time zero, a continuous initial profile should have the same boundary value there. In many idealized sudden-cooling problems the initial profile does not match the newly imposed boundary condition at the corner \(t=0\); a solution can still be defined for positive times, but it is not smooth at that corner. This distinction matters when interpreting derivatives and numerical error near the start.
+
+## 3. Physical intuition and dimensionless scales
+
+The sign in Fourier's law makes the heat equation smoothing. A local hot spot conducts energy toward cooler neighbors; a local cold spot receives energy from warmer neighbors. In the source-free equation, a smooth interior maximum cannot spontaneously rise above its earlier maximum, nor can a smooth interior minimum fall below its earlier minimum. This maximum-principle intuition explains why solutions tend to flatten. Diffusion is not transport at a fixed speed: the ideal heat equation has mathematically nonzero influence at every distance for any positive time, although that influence becomes exponentially tiny far away. This is a property of the parabolic continuum model, not a claim that heat physically travels instantaneously in a literal sense.
+
