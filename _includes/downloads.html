@@ -1,0 +1,38 @@
+{% assign page_path_relative = page.path | remove_first: '/' %}
+{% assign entry_root = page_path_relative | replace: '/md/index.md', '' %}
+{% assign downloads_dir = entry_root | append: '/downloadables' %}
+{% assign downloads_prefix = downloads_dir | append: '/' %}
+{% assign downloads_prefix_length = downloads_prefix | size %}
+{% assign summary_path = downloads_prefix | append: 'summary.md' %}
+{% assign downloads_summary = site.pages | where: 'path', summary_path | first %}
+{% assign has_downloads = false %}
+{% for download_file in site.static_files %}
+  {% assign file_path_relative = download_file.path | remove_first: '/' %}
+  {% assign file_prefix = file_path_relative | slice: 0, downloads_prefix_length %}
+  {% if file_prefix == downloads_prefix %}
+    {% assign file_name = file_path_relative | remove_first: downloads_prefix %}
+    {% unless file_name contains '/' or file_name == '' or file_name == 'summary.md' %}
+      {% assign has_downloads = true %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% if has_downloads %}
+<section class="downloads-section" aria-labelledby="downloads-heading">
+  <h2 id="downloads-heading">Downloads</h2>
+  {% if downloads_summary and downloads_summary.content != blank %}
+    <div class="downloads-summary">{{ downloads_summary.content | markdownify }}</div>
+  {% endif %}
+  <ul class="downloads-list">
+    {% for download_file in site.static_files %}
+      {% assign file_path_relative = download_file.path | remove_first: '/' %}
+      {% assign file_prefix = file_path_relative | slice: 0, downloads_prefix_length %}
+      {% if file_prefix == downloads_prefix %}
+        {% assign file_name = file_path_relative | remove_first: downloads_prefix %}
+        {% unless file_name contains '/' or file_name == '' or file_name == 'summary.md' %}
+          <li><a href="{{ download_file.path | relative_url | escape }}" download>{{ file_name | escape }}</a></li>
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
