@@ -1,0 +1,117 @@
+Over a length scale \(L\), the diffusion time scale follows by balancing \(T_t\) against \(\alpha T_{xx}\):
+
+$$
+t_d\sim\frac{L^2}{\alpha}.
+$$
+
+The square on length is important: doubling the characteristic distance makes diffusion time roughly four times as large. The **Fourier number** compares elapsed time to this diffusion time,
+
+$$
+\mathrm{Fo}=\frac{\alpha t}{L^2}.
+$$
+
+It is the natural dimensionless time for transient conduction. To see this, set \(\mathbf{x}=L\mathbf{x}^*\) and \(t=(L^2/\alpha)t^*\). For a temperature scale \(\Delta T\), let \(\theta=(T-T_{\mathrm{ref}})/\Delta T\). The homogeneous equation becomes \(\theta_{t^*}=\nabla_*^2\theta\), with geometry and boundary data supplying the remaining dimensionless information.
+
+For a convectively cooled body, the **Biot number**
+
+$$
+\mathrm{Bi}=\frac{hL_c}{k}
+$$
+
+compares resistance to internal conduction with resistance at the surface; the appropriate characteristic length \(L_c\) depends on the problem (often volume divided by exposed area in lumped-capacitance estimates). When \(\mathrm{Bi}\) is small, internal temperature gradients may be weak enough for a lumped model to be useful, but the criterion is an approximation, not an automatic guarantee. If volumetric generation is important, a useful scale is \(\dot Q L^2/(k\Delta T)\). Dimensionless groups help identify dominant effects and choose scales; they do not replace boundary conditions or material data.
+
+## 4. Separation of variables on a finite interval
+
+Consider a rod occupying \(0<x<L\), with fixed zero temperature at both ends, no source, and diffusivity \(\alpha\):
+
+$$
+T_t=\alpha T_{xx},\quad T(0,t)=T(L,t)=0,\quad T(x,0)=f(x).
+$$
+
+Look for a separated solution \(T(x,t)=X(x)G(t)\). Substitution gives \(G'/(\alpha G)=X''/X=-\lambda\), a constant. The boundary-value problem \(X''+\lambda X=0\) with \(X(0)=X(L)=0\) has nonzero solutions only for \(\lambda_n=(n\pi/L)^2\) and \(X_n=\sin(n\pi x/L)\), with positive integers \(n\). Each spatial mode decays in time at its own rate:
+
+$$
+G_n(t)=\exp\!\left[-\alpha\left(\frac{n\pi}{L}\right)^2t\right].
+$$
+
+By superposition, sufficiently regular initial data can be expanded in the sine basis, giving
+
+$$
+T(x,t)=\sum_{n=1}^{\infty} b_n\sin\!\left(\frac{n\pi x}{L}\right)
+\exp\!\left[-\alpha\left(\frac{n\pi}{L}\right)^2t\right],
+\qquad
+b_n=\frac{2}{L}\int_0^L f(x)\sin\!\left(\frac{n\pi x}{L}\right)\,dx.
+$$
+
+At positive time, high-frequency modes are damped especially quickly because their decay rate scales as \(n^2\). This both explains smoothing and often makes the series converge rapidly for \(t>0\). The formula also emphasizes that spatial shape and temporal decay separate only because the domain, coefficients, and boundary conditions make a linear eigenvalue problem.
+
+### Two checks by exact solutions
+
+If \(f(x)=A\sin(\pi x/L)\), the initial condition is a single eigenmode and the solution is exactly
+
+$$
+T(x,t)=A\sin\!\left(\frac{\pi x}{L}\right)e^{-\alpha\pi^2 t/L^2}.
+$$
+
+It satisfies both endpoint conditions, reproduces \(f\) at \(t=0\), and substitution gives \(T_t=\alpha T_{xx}\). This is an especially useful test case for numerical codes because its solution is known at every point and time.
+
+As a second example, suppose the rod is initially at uniform temperature \(T_i\) and its ends are suddenly held at zero for \(t>0\). The sine coefficients are
+
+$$
+b_n=\frac{2T_i}{L}\int_0^L\sin\!\left(\frac{n\pi x}{L}\right)dx
+=\frac{2T_i}{n\pi}\bigl(1-(-1)^n\bigr).
+$$
+
+Thus even modes vanish, and the positive-time solution is
+
+$$
+T(x,t)=\frac{4T_i}{\pi}\sum_{m=0}^{\infty}\frac{1}{2m+1}
+\sin\!\left(\frac{(2m+1)\pi x}{L}\right)
+\exp\!\left[-\alpha\left(\frac{(2m+1)\pi}{L}\right)^2t\right].
+$$
+
+The initial constant profile does not equal the imposed boundary values at the two endpoints, so this solution has a corner incompatibility at \(t=0\). The Fourier series recovers the initial value in the interior (in the usual pointwise or mean-square sense) while satisfying zero endpoints for every \(t>0\). It should not be interpreted as a smooth solution at those two space-time corners.
+
+With insulated ends, the eigenfunctions are cosines, including the constant mode \(n=0\). That mode does not decay: it represents the conserved mean temperature. The other modes decay like \(e^{-\alpha(n\pi/L)^2t}\). This is the spectral form of energy conservation and equilibration. For nonzero constant boundary temperatures, one can first subtract a steady solution to convert the transient problem to homogeneous boundary conditions.
+
+## 5. The whole-space heat kernel
+
+On all of \(\mathbb{R}^d\) with constant diffusivity, the fundamental solution is the Gaussian heat kernel
+
+$$
+K(\mathbf{x},t)=\frac{1}{(4\pi\alpha t)^{d/2}}
+\exp\!\left(-\frac{|\mathbf{x}|^2}{4\alpha t}\right),\qquad t>0.
+$$
+
+For each positive time, it is nonnegative and its integral over space is one:
+
+$$
+\int_{\mathbb{R}^d}K(\mathbf{x},t)\,d\mathbf{x}=1.
+$$
+
+The prefactor is essential: it normalizes the Gaussian, so the kernel redistributes unit total mass rather than creating or destroying it. The variance in each coordinate is \(2\alpha t\); equivalently, the characteristic spread grows like \(\sqrt{\alpha t}\). Direct differentiation verifies \(K_t=\alpha\nabla^2K\) for \(t>0\). As \(t\downarrow0\), the kernels converge to a Dirac delta in the distributional sense: for a suitable test function \(\varphi\), \(\int K(\mathbf{x},t)\varphi(\mathbf{x})d\mathbf{x}\to\varphi(\mathbf{0})\). The delta is a limiting initial condition, not an ordinary finite-valued temperature field.
+
+For an initial field \(f\) on the whole space, the solution is convolution:
+
+$$
+T(\mathbf{x},t)=(K(\cdot,t)*f)(\mathbf{x})
+=\int_{\mathbb{R}^d}K(\mathbf{x}-\mathbf{y},t)f(\mathbf{y})\,d\mathbf{y}.
+$$
+
+Under standard conditions—such as integrable initial data, or suitable bounded data interpreted through the heat semigroup—this formula solves the initial-value problem for \(t>0\) and approaches the initial data in the appropriate sense as \(t\downarrow0\). The kernel preserves constants and, for integrable data, total integral. It is not by itself the solution formula for a finite rod or a body with arbitrary boundary conditions; those require the domain's eigenfunctions, a boundary-adapted Green's function, or a numerical solution.
+
+For a source \(s(\mathbf{x},t)\) on whole space, Duhamel's principle superposes the response to source introduced at each earlier time:
+
+$$
+T(\mathbf{x},t)=(K(\cdot,t)*T_0)(\mathbf{x})
++\int_0^t\bigl[K(\cdot,t-\tau)*s(\cdot,\tau)\bigr](\mathbf{x})\,d\tau.
+$$
+
+This formula assumes the constant-coefficient whole-space operator and source regularity sufficient for the integral to make sense. In bounded domains, the same idea holds with the appropriate domain Green's function, not automatically with the free-space Gaussian.
+
+## 6. Numerical solutions
+
+When geometry, coefficients, sources, or boundary conditions prevent a useful closed form, discretization approximates the PDE. A numerical method should preserve the problem's physical structure as much as possible: enforce the intended boundary conditions, account for energy balance, and use enough spatial and temporal resolution to resolve the relevant gradients and time scales.
+
+### Explicit forward-time, centered-space (FTCS)
+
