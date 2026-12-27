@@ -312,11 +312,31 @@ a:focus-visible {
   text-align: left;
   vertical-align: top;
 }
-.download-row {
-  margin-top: 2rem;
-  padding-top: 1rem;
+.downloads-section {
+  width: min(100%, var(--measure));
+  min-width: 0;
+  margin: 3rem auto 0;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--line);
 }
+.post-page .downloads-section { margin-inline: 0; }
+.downloads-section h2 {
+  margin: 0 0 .55rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+.downloads-summary { color: var(--muted); }
+.downloads-summary > :first-child { margin-top: 0; }
+.downloads-list {
+  margin: .7rem 0 0;
+  padding-left: 1.3rem;
+  color: var(--muted);
+}
+.downloads-list li + li { margin-top: .4rem; }
+.downloads-list a { overflow-wrap: anywhere; }
 .entry-search {
   width: min(100%, 56rem);
   min-width: 0;
