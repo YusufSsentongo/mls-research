@@ -12,6 +12,5 @@ nav_key: post
     <p class="post-meta">{{ cfg.post_author_label | escape }} {{ page.author | default: cfg.post_default_author | escape }}</p>
   </header>
   <div class="post-body">{{ content }}</div>
-  {% assign post_download_path = page.path | replace: '/md/index.md', '/downloadables/zip.zip' | prepend: '/' | relative_url %}
-  <p class="download-row"><a href="{{ post_download_path }}" download="zip.zip">{{ cfg.post_download_label | escape }}</a></p>
+  {% include downloads.html %}
 </article>
