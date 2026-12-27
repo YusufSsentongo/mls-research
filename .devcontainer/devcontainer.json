@@ -1,0 +1,1 @@
+{"name":"MLS private website preview","image":"mcr.microsoft.com/devcontainers/python:3.12","forwardPorts":[8000],"portsAttributes":{"8000":{"label":"MLS website preview","onAutoForward":"openBrowser"}},"postStartCommand":"nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/mls-preview.log 2>&1 < /dev/null &"}
