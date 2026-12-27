@@ -1,12 +1,5 @@
 ---
-layout: post
-is_post: true
-kind: writing
-title: "Introduction to Game Development with HTML5 and JavaScript — downloads"
+layout: null
 ---
 
-Example learning materials accompanying this introduction and its Coin Trail demonstration (not research results):
-
-- [Standalone game source (ZIP)](zip.zip)
-- [Quick-start guide (PDF)](Quick-start.pdf)
-- [Practice exercises (DOCX)](Exercises.docx)
+Example learning files for Coin Trail: a runnable game, a quick-start guide and practice exercises.

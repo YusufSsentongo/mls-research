@@ -11,7 +11,7 @@ permalink: /nio/introduction-to-game-development-html5-javascript/
 thumbnail: /pages/projects/projects/introduction-to-game-development-html5-javascript/assets/images/game-controller.svg
 ---
 
-A small browser game can teach a surprising amount of software engineering. A player on a canvas needs a position, a way to receive input, rules for motion, and a reliable way to tell when objects meet. HTML provides the document, CSS shapes the page, and JavaScript updates the game world.
+A small browser game can teach a surprising amount of programming. A player on a canvas needs a position, a way to receive input, rules for motion, and a reliable way to tell when objects meet. HTML provides the document, CSS shapes the page, and JavaScript updates the game world.
 
 This introduction follows a modest example: steer a square around a board, collect five coins and avoid a moving circular obstacle. The [playable demo]({{ '/pages/projects/projects/introduction-to-game-development-html5-javascript/demo/' | relative_url }}) and its [project description]({{ '/projects/introduction-to-game-development-html5-javascript/' | relative_url }}) accompany the discussion. It is a teaching demonstration, not a report of research findings or a claim of commercial game production.
 
