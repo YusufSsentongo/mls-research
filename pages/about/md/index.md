@@ -11,10 +11,4 @@ My interests include mathematics, physics, fluid flow, heat transfer, and comput
 
 NIO is where I share notes and observations.
 
-## Downloads
-
-These download slots are examples of where personal documents can be added. No documents are currently available.
-
-- **Resume** — Not yet available
-- **Transcripts** — Not yet available
-- **Certificates** — Not yet available
+{% include downloads.html %}
