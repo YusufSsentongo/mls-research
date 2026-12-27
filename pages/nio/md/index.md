@@ -8,7 +8,7 @@ nav_key: nio
 Notes and observations by Ssentongo Yusuf.
 
 {% assign cfg = site.pages | where: "name", "site.md" | first %}
-{% assign writing_posts = site.pages | where: "is_post", true | where: "kind", "writing" | sort: "date" | reverse %}
+{% assign writing_posts = site.pages | where: "is_post", true | where: "kind", "writing" | sort: "title" %}
 {% if writing_posts.size > 0 %}
 <div class="entry-list">
 {% for post in writing_posts %}

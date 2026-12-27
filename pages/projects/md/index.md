@@ -8,7 +8,7 @@ nav_key: projects
 Published project notes.
 
 {% assign cfg = site.pages | where: "name", "site.md" | first %}
-{% assign project_posts = site.pages | where: "is_post", true | sort: "date" | reverse %}
+{% assign project_posts = site.pages | where: "is_post", true | sort: "title" %}
 {% assign has_projects = false %}
 {% for post in project_posts %}{% unless post.kind == "writing" %}{% assign has_projects = true %}{% endunless %}{% endfor %}
 {% if has_projects %}
