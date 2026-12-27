@@ -8,6 +8,7 @@ category: "Example note"
 date: 2026-12-27
 author: Example content
 permalink: /nio/understanding-a-mathematical-model/
+thumbnail: /pages/nio/posts/understanding-a-mathematical-model/assets/images/illustration.svg
 ---
 
 This page is **example content** to demonstrate the NIO format. It does not describe work completed by Yusuf.
