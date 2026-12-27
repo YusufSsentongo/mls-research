@@ -45,14 +45,18 @@ projects_empty_text: Project notes will appear here when published.
 nio_empty_title: No notes published
 nio_empty_text: Notes and ideas will appear here when published.
 post_back_projects: Back to projects
-post_back_nio: Back to Posts
+post_back_nio: ← Back to Posts
 post_category_label: Category
 post_reading_time_label: min read
 post_date_label: Published
 post_author_label: By
 post_default_author: Ssentongo Yusuf
-post_download_label: Download project files
-article_download_label: Download article (Markdown)
+post_download_label: Download files (ZIP)
+search_placeholder: Type a title, topic or keyword
+nio_search_label: Search Posts
+nio_search_empty: No posts match your search.
+projects_search_label: Search Projects
+projects_search_empty: No projects match your search.
 post_date_format: "%B %-d, %Y"
 post_card_date_format: "%b %-d, %Y"
 ---
