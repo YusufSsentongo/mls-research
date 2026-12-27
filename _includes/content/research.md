@@ -1,9 +1,15 @@
-<section class="page-hero wrap"><p class="eyebrow"><span class="eyebrow-dot"></span> Research / Questions in progress</p><h1>Ideas meet<br><em>real constraints.</em></h1><p class="page-lede">MLS explores how sensing, computation and mechanical systems can work together.</p><div class="page-meta"><span>01 / RESEARCH</span><span>Independent · Applied · Iterative</span></div></section>
-<section class="wrap section-block research-intro"><div class="section-heading"><div><p class="eyebrow">Themes, not finished-work claims</p><h2>Areas of interest.</h2></div><p class="heading-aside">These themes guide future inquiry; no results are implied.</p></div>
-<article class="research-row" id="embedded"><span class="row-index">01</span><div class="row-title"><span class="card-number">SENSORS · FIRMWARE · LOW POWER</span><h3>Embedded systems</h3></div><div class="row-copy"><p>How can small devices sense and respond with limited energy and compute?</p><ul><li>Low-power sensing</li><li>On-device logic</li><li>Reliable data capture</li></ul></div></article>
-<article class="research-row" id="mechanical"><span class="row-index">02</span><div class="row-title"><span class="card-number">MOTION · CONTROL · MACHINES</span><h3>Mechanical systems</h3></div><div class="row-copy"><p>How should control reflect the motion and use of a physical system?</p><ul><li>Machine control ideas</li><li>Automation concepts</li><li>Electronics and mechanical integration</li></ul></div></article>
-<article class="research-row" id="ai"><span class="row-index">03</span><div class="row-title"><span class="card-number">DATA · MODELS · DECISIONS</span><h3>AI integration</h3></div><div class="row-copy"><p>Where can AI add value, and how can its role remain clear?</p><ul><li>Edge-AI feasibility</li><li>Sensor-data interpretation</li><li>Limits, uncertainty and useful feedback</li></ul></div></article>
-<article class="research-row" id="reliability"><span class="row-index">04</span><div class="row-title"><span class="card-number">CONDITION · UPKEEP · UPTIME</span><h3>Reliability and maintenance</h3></div><div class="row-copy"><p>Can observed changes help people plan maintenance without false confidence?</p><ul><li>Condition monitoring concepts</li><li>Practical baselines and trends</li><li>Clear limits on alerts</li></ul></div></article>
-</section>
-<section class="process-section"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">A simple loop</p><h2>Question to evidence.</h2></div><p class="heading-aside">Keep each investigation focused and checkable.</p></div><div class="process-grid"><article><span>01 / FRAME</span><h3>Define the need</h3><p>Set the context and limits.</p></article><article><span>02 / MODEL</span><h3>State assumptions</h3><p>Map what is known and unknown.</p></article><article><span>03 / TEST</span><h3>Try a small step</h3><p>Choose a test that answers one question.</p></article><article><span>04 / REVIEW</span><h3>Share what held up</h3><p>Note evidence and next questions.</p></article></div></div></section>
-<section class="wrap closing-cta"><div><p class="eyebrow">Published notes</p><h2>See current project notes.</h2></div><a class="button button-dark" href="{{ '/projects.html' | relative_url }}">Projects <span aria-hidden="true">↗</span></a></section>
+# Research
+
+Interests span theoretical and applied research.
+
+## Mathematical and computational methods
+
+Optimization, optimal transport, mathematical modelling, and numerical computation, including their use in thermal-fluid and energy-system questions.
+
+## Thermal fluids and energy systems
+
+Fluid flow, heat transfer, and energy conversion considered through physical models, computation, and application.
+
+## Physical and intelligent systems
+
+Embedded and mechanical systems, sensing and control, and the careful integration of AI with physical processes.
