@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign cfg = site.pages | where: "name", "site.md" | first %}
+  {% assign page_title = page.title %}{% assign page_description = page.description %}
+  {% case page.nav_key %}
+    {% when 'home' %}{% assign page_title = cfg.home_title %}{% assign page_description = cfg.home_description %}
+    {% when 'research' %}{% assign page_title = cfg.research_title %}{% assign page_description = cfg.research_description %}
+    {% when 'projects' %}{% assign page_title = cfg.projects_title %}{% assign page_description = cfg.projects_description %}
+    {% when 'services' %}{% assign page_title = cfg.services_title %}{% assign page_description = cfg.services_description %}
+    {% when 'about' %}{% assign page_title = cfg.about_title %}{% assign page_description = cfg.about_description %}
+    {% when 'contact' %}{% assign page_title = cfg.contact_title %}{% assign page_description = cfg.contact_description %}
+  {% endcase %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description | default: cfg.site_description | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ cfg.skip_label }}</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="{{ cfg.home_url | relative_url }}" aria-label="{{ cfg.site_name }} — {{ cfg.site_descriptor }}">
+        <span class="brand-mark" aria-hidden="true">{{ cfg.logo_label }}</span>
+        <span class="brand-copy"><strong>{{ cfg.site_name }}</strong><small>{{ cfg.site_descriptor }}</small></span>
+      </a>
+      <nav class="site-nav" aria-label="{{ cfg.main_nav_label }}">
+        {% for item in cfg.nav_items %}
+        <a href="{{ item.url | relative_url }}"{% if page.nav_key == item.key or page.nav_key == 'post' and item.key == 'projects' %} aria-current="page"{% endif %}{% if item.key == 'contact' %} class="nav-contact"{% endif %}>{{ item.label }}{% if item.key == 'contact' %} <span aria-hidden="true">↗</span>{% endif %}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ content | markdownify }}</main>
+  <footer class="site-footer">
+    <div class="footer-top wrap">
+      <a class="brand footer-brand" href="{{ cfg.home_url | relative_url }}" aria-label="{{ cfg.site_name }} — {{ cfg.site_descriptor }}">
+        <span class="brand-mark" aria-hidden="true">{{ cfg.logo_label }}</span>
+        <span class="brand-copy"><strong>{{ cfg.site_name }}</strong><small>{{ cfg.site_descriptor }}</small></span>
+      </a>
+      <p>{{ cfg.footer_summary }}</p>
+      <nav aria-label="{{ cfg.footer_nav_label }}">
+        {% for item in cfg.footer_items %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+      </nav>
+    </div>
+    <div class="footer-bottom wrap"><span>{{ cfg.copyright }}</span><span>{{ cfg.footer_note }}</span></div>
+  </footer>
+</body>
+</html>
