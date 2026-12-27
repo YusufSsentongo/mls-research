@@ -1,0 +1,91 @@
+For a uniform one-dimensional grid with spacing \(\Delta x\) and time step \(\Delta t\), let \(T_i^n\) approximate \(T(x_i,t_n)\). Centered differences in space and a forward difference in time give
+
+$$
+T_i^{n+1}=T_i^n+r\bigl(T_{i+1}^n-2T_i^n+T_{i-1}^n\bigr),
+\qquad r=\frac{\alpha\Delta t}{\Delta x^2}.
+$$
+
+This scheme is first-order accurate in time and second-order accurate in space for smooth solutions on a uniform grid. A Fourier-mode stability analysis gives the amplification factor \(g=1-4r\sin^2(\xi\Delta x/2)\); requiring \(|g|\le1\) for every grid frequency yields \(0\le r\le1/2\) in one dimension. On a Cartesian grid with equal spacing in \(d\) dimensions, the corresponding condition is \(r\le1/(2d)\). For unequal spacings, a sufficient condition is \(\alpha\Delta t\sum_j1/\Delta x_j^2\le1/2\). Stability is not accuracy: an allowed time step can still be too large to resolve a transient. The restriction also means refining \(\Delta x\) by two typically requires about four times as many time steps for a fixed duration.
+
+At a prescribed-temperature boundary, set boundary nodes to the given value at every time level. For insulated or Robin boundaries, the discrete boundary flux must be derived consistently; merely copying an interior value is not a general substitute for imposing zero normal flux. The interior FTCS formula can be conservative when formulated in flux form, but its boundary treatment determines whether the intended global energy balance is actually respected.
+
+### Implicit and semi-implicit methods
+
+The backward-time centered-space method (BTCS) uses the centered spatial difference at the new time level:
+
+$$
+-rT_{i-1}^{n+1}+(1+2r)T_i^{n+1}-rT_{i+1}^{n+1}=T_i^n.
+$$
+
+At each step it solves a linear system. For the standard one-dimensional diffusion operator, BTCS is unconditionally stable in the linear stability sense, but it is only first-order accurate in time; unconditional stability does not mean arbitrary steps give accurate or physically well-resolved answers. Crank–Nicolson (CN) averages the spatial operator at the old and new times and is second-order accurate in time and second-order in space for smooth solutions. For this linear diffusion problem it is unconditionally stable in the von Neumann sense. However, CN is not strongly damping for the highest-frequency modes; for very large time steps or nonsmooth initial data, those modes can appear as temporal oscillations. Backward Euler damps such modes more strongly. A common practical strategy is to use one or more backward-Euler half-steps before switching to CN when startup data are rough.
+
+For multidimensional or variable-property problems, finite-volume discretization is often attractive because it computes face fluxes and makes discrete conservation transparent. Finite elements handle complex geometries and weak formulations naturally. Whatever the method, boundary fluxes and material interfaces require special care; discontinuous conductivity should generally be represented through flux continuity rather than an unexamined pointwise second derivative.
+
+### Verification and interpretation
+
+A credible computation needs tests, not just a plausible plot. Useful checks include:
+
+1. **Analytic mode:** initialize the single sine mode above and compare with its exact exponential decay. This checks the operator, time stepping, and boundary conditions together.
+2. **Manufactured solutions:** choose a smooth function such as \(T(x,t)=e^{-t}\sin(\pi x)\), substitute it into the PDE to derive the source and boundary data, then test whether the code recovers the chosen solution. The source must be derived for the exact coefficients and domain being tested.
+3. **Grid refinement:** reduce time and space errors in a controlled way and compare solutions on a common grid or against an exact solution. In the asymptotic regime, halving \(\Delta x\) at fixed sufficiently small temporal error should reveal second-order spatial behavior for centered differences; halving \(\Delta t\) alone should reveal first-order FTCS/BTCS or second-order CN behavior. Do not infer order while one error dominates the other.
+4. **Physical invariants:** for insulated boundaries and no source, the integrated temperature weighted by \(\rho c_p\) should remain constant in a conservative discretization. With fixed-temperature boundaries, energy may enter or leave; track boundary flux rather than expecting conservation within the body.
+5. **Limiting and unit checks:** test a uniform field with zero flux and no source (it should remain uniform), verify the sign of a cooling flux, and ensure that diffusivity, length, time, and temperature units are consistent.
+
+A numerical method can be stable and still solve the wrong problem—for example, through an incorrect flux sign or an unintended boundary condition. Mesh refinement and an independent analytic benchmark are especially important before interpreting results as physical evidence.
+
+## 7. A complete runnable FTCS example
+
+The following Python script solves \(T_t=\alpha T_{xx}\) on \(0<x<L\) with zero endpoint temperatures and initial state \(T(x,0)=\sin(\pi x/L)\). The exact solution is \(e^{-\alpha\pi^2 t/L^2}\sin(\pi x/L)\). The script chooses a stable FTCS step, compares the computed profile with that exact solution, prints a numerical error for this run, and plots both curves. The printed error is generated by running the code; it is not a pre-reported experimental result.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Model and grid
+alpha = 1.0
+L = 1.0
+final_time = 0.1
+nx = 101
+dx = L / (nx - 1)
+x = np.linspace(0.0, L, nx)
+
+# FTCS stability requires r <= 1/2 in one dimension.
+r = 0.4
+dt = r * dx**2 / alpha
+nt = int(np.ceil(final_time / dt))
+dt = final_time / nt  # land exactly at final_time
+r = alpha * dt / dx**2
+
+# Initial condition and fixed-temperature boundaries.
+T = np.sin(np.pi * x / L)
+T[0] = 0.0
+T[-1] = 0.0
+
+for _ in range(nt):
+    old = T.copy()
+    T[1:-1] = old[1:-1] + r * (
+        old[2:] - 2.0 * old[1:-1] + old[:-2]
+    )
+    T[0] = 0.0
+    T[-1] = 0.0
+
+T_exact = np.exp(-alpha * np.pi**2 * final_time / L**2) * np.sin(
+    np.pi * x / L
+)
+max_error = np.max(np.abs(T - T_exact))
+print(f"steps={nt}, r={r:.4f}, max error={max_error:.6e}")
+
+plt.plot(x, T, "o", markevery=5, label="FTCS")
+plt.plot(x, T_exact, "-", label="exact mode")
+plt.xlabel("x")
+plt.ylabel("Temperature (dimensionless here)")
+plt.title(f"Heat equation at t={final_time:g}")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+The error in this comparison combines spatial and temporal discretization errors. Changing the grid while leaving the time-step strategy uncontrolled can obscure the convergence rate; for a clean study, track both contributions and respect the stability condition. The dimensionless temperature is intentional: this example checks a mathematical solver and does not claim to represent a particular material or measurement.
+
+## 8. Choosing and using a heat model
+
