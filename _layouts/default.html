@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="{{ cfg.home_url | relative_url }}" aria-label="{{ cfg.site_name | escape }} — {{ cfg.site_descriptor | escape }}">
-        <span class="brand-mark" aria-hidden="true">{{ cfg.logo_label | escape }}</span>
+        <span class="brand-mark">{{ cfg.logo_label | escape }}</span>
         <span class="brand-copy"><span class="brand-title">{{ cfg.site_descriptor | escape }}</span></span>
       </a>
       <nav class="site-nav" aria-label="{{ cfg.main_nav_label | escape }}">
@@ -41,6 +41,7 @@
       <span class="brand-mark">{{ cfg.logo_label | escape }}</span>
       <span class="brand-copy"><span class="brand-title">{{ cfg.site_descriptor | escape }}</span></span>
     </div>
+    <a class="footer-email" href="mailto:{{ cfg.contact_email | escape }}">{{ cfg.contact_email | escape }}</a>
   </footer>
 </body>
 </html>

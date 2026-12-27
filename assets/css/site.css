@@ -10,7 +10,8 @@
   --accent-soft: #c4cec5;
   --width: 72rem;
   --measure: 43rem;
-  --header-height: 4.75rem;
+  --header-height: 7.5rem;
+  --lead-font-size: clamp(1.05rem, 2vw, 1.18rem);
 }
 
 *,
@@ -56,7 +57,7 @@ a:focus-visible {
   top: 0;
   z-index: 5;
   border-bottom: 1px solid var(--line);
-  background: rgb(251 250 247 / 94%);
+  background: rgb(241 240 235 / 96%);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -64,8 +65,10 @@ a:focus-visible {
   display: flex;
   min-height: var(--header-height);
   align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  padding-block: .6rem .7rem;
 }
 .brand {
   display: inline-flex;
@@ -74,6 +77,10 @@ a:focus-visible {
   gap: .8rem;
   color: var(--ink);
   text-decoration: none;
+}
+.site-header .brand {
+  flex-direction: column;
+  gap: .08rem;
 }
 .brand-mark {
   display: inline-grid;
@@ -89,20 +96,37 @@ a:focus-visible {
   letter-spacing: .045em;
   line-height: 1;
 }
+.site-header .brand-mark {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--lead-font-size);
+  letter-spacing: .07em;
+}
 .brand-copy { display: grid; line-height: 1.35; }
 .brand-copy strong { font-size: .9rem; font-weight: 650; }
 .brand-copy span { color: var(--muted); font-size: .75rem; }
 .brand-copy .brand-title { color: var(--ink); font-size: .86rem; letter-spacing: .005em; }
+.site-header .brand-copy .brand-title {
+  color: var(--ink);
+  font-size: var(--lead-font-size);
+  font-weight: 500;
+  letter-spacing: .005em;
+}
 .site-nav {
   display: flex;
+  max-width: 100%;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: .25rem 1.25rem;
+  justify-content: center;
+  gap: .15rem 1rem;
 }
 .site-nav a {
-  padding-block: .35rem;
+  display: block;
+  padding: .15rem .2rem;
   color: var(--muted);
-  font-size: .84rem;
+  font-size: var(--lead-font-size);
+  line-height: 1.4;
   text-decoration: none;
   text-underline-offset: .45rem;
 }
@@ -163,7 +187,7 @@ a:focus-visible {
 .main-content > h1 + p {
   max-width: var(--measure);
   margin-top: .2rem;
-  font-size: clamp(1.05rem, 2vw, 1.18rem);
+  font-size: var(--lead-font-size);
   line-height: 1.72;
 }
 .main-content > p:has(+ p > a) { margin-top: 1.15rem; }
@@ -408,9 +432,11 @@ a:focus-visible {
 }
 .site-footer {
   display: flex;
-  min-height: 4.5rem;
+  min-height: 5rem;
   align-items: center;
+  flex-direction: column;
   justify-content: center;
+  gap: .45rem;
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--line);
 }
@@ -418,25 +444,32 @@ a:focus-visible {
 .footer-brand .brand-mark { width: 1.9rem; height: 1.9rem; font-size: .62rem; }
 .footer-brand .brand-copy strong { font-size: .82rem; }
 .footer-brand .brand-copy span { font-size: .72rem; }
+.footer-email {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.footer-email:hover { color: var(--accent); }
 
 @media (max-width: 700px) {
   .wrap { width: min(calc(100% - 2rem), var(--width)); }
   .header-inner {
     min-height: auto;
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
-    gap: .55rem;
-    padding-block: .7rem .8rem;
+    gap: .45rem;
+    padding-block: .65rem .75rem;
   }
   .site-nav {
-    display: grid;
+    display: flex;
     width: 100%;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    justify-content: stretch;
-    justify-items: center;
-    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .15rem .8rem;
   }
-  .site-nav a { padding: .25rem .05rem; font-size: clamp(.65rem, 3.4vw, .82rem); white-space: nowrap; }
+  .site-nav a { padding: .15rem .2rem; font-size: var(--lead-font-size); }
   .main-content {
     min-height: calc(100vh - 10rem);
     min-height: calc(100svh - 10rem);
@@ -456,9 +489,8 @@ a:focus-visible {
 }
 
 @media (max-width: 380px) {
-  .site-nav a { font-size: clamp(.62rem, 3.25vw, .75rem); }
+  .site-nav a { font-size: var(--lead-font-size); }
   .brand { gap: .65rem; }
-  .brand-copy .brand-title { font-size: .82rem; }
   .main-content { padding-inline: .9rem; }
 }
 

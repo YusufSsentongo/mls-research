@@ -11,6 +11,9 @@ home_url: /
 skip_label: Skip to content
 main_nav_label: Main navigation
 nav_items:
+  - label: Home
+    url: /
+    key: home
   - label: Research
     url: /research.html
     key: research
@@ -23,9 +26,7 @@ nav_items:
   - label: About
     url: /about.html
     key: about
-  - label: Contact
-    url: /contact.html
-    key: contact
+contact_email: yusufssentongo9@gmail.com
 home_title: Ssentongo Yusuf — MLS
 home_description: Personal research in mathematical and computational methods and physical systems.
 research_title: Research — MLS
@@ -45,7 +46,7 @@ projects_empty_text: Project notes will appear here when published.
 nio_empty_title: No notes published
 nio_empty_text: Notes and ideas will appear here when published.
 post_back_projects: Back to projects
-post_back_nio: ← Back to Posts
+post_back_nio: Back to Posts
 post_category_label: Category
 post_reading_time_label: min read
 post_date_label: Published
