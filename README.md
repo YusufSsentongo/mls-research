@@ -1,36 +1,42 @@
 # MLS site editing
 
-The Motion, Logic & Structure site uses GitHub Pages and Jekyll. Its content is edited in Markdown. MathJax loads on posts to display equations.
+The Motion, Logic & Structure site uses GitHub Pages and Jekyll without plugins. Each page’s visible copy is in its own Markdown file under `pages/<page>/md/`; its local assets belong under that page’s `assets/`. `site.md` remains the global source for site metadata, navigation labels, titles, descriptions, and shared interface labels. Layouts provide structure; `assets/css/site.css` controls presentation.
 
-## Where to edit
+## Page folders and preserved URLs
 
-- `site.md` is the central source for the site name, logo text, navigation, page titles and descriptions, empty-state text, and post interface labels. Update the Markdown front matter there.
-- `_includes/content/home.md`, `research.md`, `projects.md`, `nio.md`, `services.md`, `about.md`, and `contact.md` are ordinary Markdown page content. Edit the relevant file to change what the page says. Contact email is in `contact.md`.
-- `_layouts/default.html` and `_layouts/post.html` provide structure only; `assets/css/site.css` controls presentation. Keep all user-facing wording in `site.md`, page Markdown, or post Markdown/front matter.
-- `_config.yml` contains the GitHub Pages base path (`/mls-research`) and Markdown settings.
+- `pages/home/md/index.md` → `/`
+- `pages/research/md/index.md` → `/research.html`
+- `pages/projects/md/index.md` → `/projects.html`
+- `pages/nio/md/index.md` → `/nio.html`
+- `pages/about/md/index.md` → `/about.html`
+- `pages/contact/md/index.md` → `/contact.html`
+- `pages/services/md/index.md` → `/services.html` (not in the main navigation)
 
-## Add a project or NIO note
+Keep each page’s Markdown and assets in those respective folders. All visible page wording, post text, example labels, and alt text are Markdown-editable. `site.md` remains intentionally global.
 
-Create `posts/<slug>/article.md`. Example: `posts/heat-transfer-study/article.md`. Use front matter like this:
+## Posts and project entries
 
-```yaml
----
-layout: post
-permalink: /posts/heat-transfer-study/
-is_post: true
-kind: project
-title: A factual title
-description: A short factual summary.
-category: Research note
-date: 2026-12-27
-zip_path: /assets/files/heat-transfer-study.zip
----
+Each entry lives in its own folder with `md/index.md` and `assets/images/`. NIO posts are under `pages/nio/posts/<slug>/`; project entries are under `pages/projects/projects/<slug>/`. Every entry uses `layout: post`, `is_post: true`, an explicit `kind`, permalink, title, description, category, date, and author. The sample entries use titles beginning with “Example” and `author: Example content`; retain those clear labels or replace the example with genuine content before presenting it as personal work.
 
-Write the article in Markdown.
+An image is embedded in the body with an accessible description, for example:
+
+```markdown
+![Describe the image for readers who cannot see it.]({{ '/pages/nio/posts/<slug>/assets/images/illustration.svg' | relative_url }})
 ```
 
-`kind: project` lists the entry on Projects. Use `kind: writing` to list it under NIO. Entries marked `is_post: true` without `kind` remain project entries for compatibility. `zip_path` is optional; when present, it creates a project-file link. Omit it when there is no download. The `title`, `description`, `category`, `date`, and article body belong to that Markdown file and are editable there.
+The four image files expected for the supplied example entries are:
+
+- `pages/nio/posts/understanding-a-mathematical-model/assets/images/illustration.svg`
+- `pages/nio/posts/notes-on-heat-transfer/assets/images/illustration.svg`
+- `pages/projects/projects/one-dimensional-heat-model/assets/images/illustration.svg`
+- `pages/projects/projects/comparing-optimization-methods/assets/images/illustration.svg`
+
+Replace the `<slug>` in the Markdown image reference when making a new entry. Images should be optimized images (the supplied examples use SVG) and have an accurate alt description.
+
+## About-page downloads and privacy
+
+The resume, transcripts, and certificates are intentionally marked “Not yet available”; no files or placeholder links are included. If you choose to publish a document, put only a reviewed, redacted public copy in `pages/about/assets/downloads/` (suggested filenames: `resume.pdf`, `transcripts.pdf`, `certificates.pdf`) and add ordinary Markdown links in `pages/about/md/index.md`. GitHub Pages files are public to anyone who can reach the site: do not upload private/unredacted records, contact details you do not want public, or documents you are not authorized to share.
 
 ## Preview and checks
 
-From this directory, run `bundle exec jekyll serve` if Jekyll is installed. A normal GitHub Pages build can also be used. Changes committed to the main branch are published by GitHub Pages.
+From this directory, run `bundle exec jekyll serve` when Jekyll and the GitHub Pages dependencies are installed. Changes committed to the publishing branch may become public through GitHub Pages; the website is published from the main branch.
