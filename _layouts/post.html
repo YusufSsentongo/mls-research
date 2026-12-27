@@ -12,5 +12,6 @@ nav_key: post
     <p class="post-meta">{{ cfg.post_author_label | escape }} {{ page.author | default: cfg.post_default_author | escape }}</p>
   </header>
   <div class="post-body">{{ content | markdownify }}</div>
-  {% if page.zip_path %}<p class="download-row"><a href="{{ page.zip_path | relative_url }}">{{ cfg.post_download_label | escape }}</a></p>{% endif %}
+  {% assign article_download_path = page.path | replace: '/md/index.md', '/assets/downloads/article.md.txt' | prepend: '/' | relative_url %}
+  <p class="download-row"><a href="{{ article_download_path }}" download="article.md.txt">{{ cfg.article_download_label | escape }}</a></p>
 </article>
