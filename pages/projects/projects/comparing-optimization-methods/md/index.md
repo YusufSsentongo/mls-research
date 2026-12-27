@@ -8,6 +8,7 @@ category: "Example project"
 date: 2026-12-27
 author: Example content
 permalink: /projects/comparing-optimization-methods/
+thumbnail: /pages/projects/projects/comparing-optimization-methods/assets/images/thumbnail.svg
 ---
 
 This is an **example project plan** only. No methods have been run here, and it does not claim completed work, performance results, or a preferred method by Yusuf.

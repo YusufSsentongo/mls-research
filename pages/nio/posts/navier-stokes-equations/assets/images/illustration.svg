@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Pressure-driven plane channel flow</title>
+  <desc id="desc">Two stationary parallel walls enclose a channel. Pressure decreases from left to right. A parabolic velocity profile is zero at each wall and peaks in the channel centre.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 Z" fill="#1769aa"/></marker>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 Z" fill="#31445a"/></marker>
+  </defs>
+  <rect width="960" height="440" rx="24" fill="#f5f9fc"/>
+  <text x="480" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#19334d">Plane Poiseuille flow</text>
+  <text x="95" y="92" font-family="system-ui, sans-serif" font-size="18" fill="#31445a">higher pressure</text>
+  <text x="754" y="92" font-family="system-ui, sans-serif" font-size="18" fill="#31445a">lower pressure</text>
+  <line x1="205" y1="86" x2="725" y2="86" stroke="#31445a" stroke-width="2.5" marker-end="url(#arrow-dark)"/>
+  <text x="480" y="77" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#31445a">pressure gradient drives flow</text>
+  <rect x="94" y="130" width="772" height="24" rx="5" fill="#526a7d"/>
+  <rect x="94" y="326" width="772" height="24" rx="5" fill="#526a7d"/>
+  <text x="480" y="147" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#ffffff">stationary wall: u = 0</text>
+  <text x="480" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#ffffff">stationary wall: u = 0</text>
+  <g stroke="#1769aa" stroke-width="4" marker-end="url(#arrow-blue)">
+    <line x1="155" y1="240" x2="291" y2="240"/>
+    <line x1="343" y1="240" x2="528" y2="240"/>
+    <line x1="580" y1="240" x2="800" y2="240"/>
+    <line x1="197" y1="192" x2="304" y2="192"/>
+    <line x1="396" y1="192" x2="533" y2="192"/>
+    <line x1="640" y1="192" x2="788" y2="192"/>
+    <line x1="197" y1="288" x2="304" y2="288"/>
+    <line x1="396" y1="288" x2="533" y2="288"/>
+    <line x1="640" y1="288" x2="788" y2="288"/>
+  </g>
+  <path d="M 150 326 C 280 326, 355 154, 480 154 C 605 154, 680 326, 810 326" fill="none" stroke="#c05236" stroke-width="5" stroke-dasharray="11 8"/>
+  <line x1="480" y1="154" x2="480" y2="326" stroke="#8698a8" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <text x="495" y="181" font-family="system-ui, sans-serif" font-size="16" fill="#9c3e28">parabolic u(y)</text>
+  <text x="480" y="393" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#31445a">No slip at both walls; velocity is greatest at the centreline.</text>
+</svg>

@@ -1,0 +1,68 @@
+A well-posed simulation specifies an initial velocity field (and density, temperature and composition for the relevant model) and boundary conditions on every part of the domain. Common choices include prescribed velocity at an inlet, no-slip velocity \(\mathbf u=\mathbf U_w\) at a solid wall moving with velocity \(\mathbf U_w\), prescribed traction or stress, and an outlet condition chosen to represent the physical downstream environment. For a stationary impermeable wall, no-slip gives \(\mathbf u=\mathbf 0\); it is a model of viscous-fluid/wall interaction, not a condition to impose blindly on every interface.
+
+Thermal boundaries may prescribe temperature, heat flux, or a convective heat-transfer law. Initial and boundary data must be compatible with constraints such as incompressible \(\nabla\cdot\mathbf u=0\) and impermeability. At an interface, conservation and material physics determine which velocity, stress, temperature or heat-flux conditions apply. Poorly chosen outlet or pressure conditions can reflect disturbances or over-constrain the system even if the interior equations are correct.
+
+## 5. Energy balance and thermal coupling
+
+For a single-phase continuum with specific internal energy \(e\), total energy per mass is \(e+|\mathbf u|^2/2\). Let \(\mathbf q\) be conductive heat flux and \(r\) volumetric heating per unit mass. The total-energy balance is
+
+$$
+\frac{\partial}{\partial t}\left[\rho\left(e+\frac{|\mathbf u|^2}{2}\right)\right]
++\nabla\cdot\left[\left(\rho\left(e+\frac{|\mathbf u|^2}{2}\right)+p\right)\mathbf u\right]
+=\nabla\cdot(\boldsymbol{\tau}\cdot\mathbf u-\mathbf q)
++\rho\mathbf b\cdot\mathbf u+\rho r.
+$$
+
+This form assumes continuum mechanics with no additional electromagnetic, chemical, radiative or interfacial energy terms; add such terms when they matter. For Fourier conduction, \(\mathbf q=-k\nabla T\) with conductivity \(k>0\). An equivalent internal-energy equation is
+
+$$
+\rho\frac{De}{Dt}=-p\nabla\cdot\mathbf u+\boldsymbol{\tau}:\nabla\mathbf u-\nabla\cdot\mathbf q+\rho r.
+$$
+
+The terms represent compression/expansion work, viscous dissipation, heat conduction and volumetric heating. For an incompressible fluid with constant \(\rho,c_p,k\), \(e\simeq c_pT\) up to a reference constant, and no phase or composition changes, this reduces to
+
+$$
+\rho c_p\left(\frac{\partial T}{\partial t}+\mathbf u\cdot\nabla T\right)
+=k\nabla^2T+\boldsymbol{\tau}:\nabla\mathbf u+\rho r.
+$$
+
+If viscous heating and internal heat generation are negligible, the familiar advection–diffusion equation remains. If also \(\mathbf u=0\), it reduces to the heat equation \(\rho c_p\partial_tT=k\nabla^2T\). Thus a thermal-flow model couples velocity to temperature through advection, conduction, viscous dissipation and often temperature-dependent density and viscosity.
+
+## 6. Reynolds number: inertia compared with viscosity
+
+Choose characteristic length \(L\), speed \(U\) and time \(L/U\), and scale pressure by \(\rho U^2\). For constant-property incompressible flow, the dimensionless momentum equation becomes
+
+$$
+\frac{\partial\mathbf u^*}{\partial t^*}
++\mathbf u^*\cdot\nabla^*\mathbf u^*
+=-\nabla^*p^*+\frac{1}{\mathrm{Re}}\nabla^{*2}\mathbf u^*+\mathbf b^*,
+\qquad
+\mathrm{Re}=\frac{UL}{\nu}.
+$$
+
+Thermal transport supplies additional scale comparisons. With thermal diffusivity \(\alpha=k/(\rho c_p)\), the Prandtl number is \(\mathrm{Pr}=\nu/\alpha\) and the Péclet number is \(\mathrm{Pe}=UL/\alpha=\mathrm{Re}\,\mathrm{Pr}\). Small \(\mathrm{Pe}\) means conduction spreads heat efficiently relative to advection at the chosen scale; large \(\mathrm{Pe}\) means temperature is carried mainly with the moving fluid, though thin thermal boundary layers may still need resolution. For natural convection, the Richardson number \(\mathrm{Ri}=g\beta\Delta T L/U^2\) compares buoyancy with inertia when a thermal expansion coefficient \(\beta\) is meaningful; it helps reveal when buoyant forcing cannot be omitted. Compressible thermal flows also compare speed with sound speed using Mach number \(\mathrm{Ma}=U/c\). Low Mach number alone does not justify a constant-density model if heating, composition or imposed pressure changes cause appreciable density variation.
+
+A small Reynolds number indicates viscous effects are strong relative to inertia at the selected scales; a large value indicates inertia is important and thin shear layers or unstable motions may occur. Reynolds number alone does not determine whether a flow is laminar or turbulent: geometry, disturbances, boundary conditions and the flow's history matter. Turbulence is a three-dimensional, irregular range of motions with interacting scales, not simply “large velocity.” Directly resolving those scales can be prohibitively expensive, motivating carefully chosen averaging, large-eddy or other turbulence models. Such closures add assumptions and model error; they do not turn unresolved turbulence into an exact solution.
+
+## 7. An exact benchmark: plane Poiseuille flow
+
+Consider steady, fully developed flow between infinite stationary parallel plates at \(y=\pm h\), driven along \(x\) by a constant pressure gradient \(dp/dx<0\). Assume an incompressible Newtonian fluid with constant \(\mu\), no slip at both walls, no streamwise variation, and velocity \(\mathbf u=(u(y),0,0)\); take no streamwise body force. Continuity is satisfied, and the convective acceleration vanishes. The streamwise momentum equation is
+
+$$
+0=-\frac{dp}{dx}+\mu\frac{d^2u}{dy^2}.
+$$
+
+Integrating twice gives \(u(y)=(1/(2\mu))(dp/dx)y^2+C_1y+C_2\). Symmetry about \(y=0\) gives \(C_1=0\), and no slip \(u(\pm h)=0\) fixes \(C_2=-(1/(2\mu))(dp/dx)h^2\). Therefore
+
+$$
+u(y)=-\frac{1}{2\mu}\frac{dp}{dx}(h^2-y^2),\qquad u_{\max}=u(0)=-\frac{h^2}{2\mu}\frac{dp}{dx},\qquad \bar u=\frac{1}{2h}\int_{-h}^{h}u(y)\,dy=-\frac{h^2}{3\mu}\frac{dp}{dx}=\frac{2}{3}u_{\max}.
+$$
+
+This parabolic profile is an analytical check for discretization, wall conditions and pressure-gradient sign. Its assumptions matter: finite-width sidewalls, developing flow, non-Newtonian rheology, slip, unsteadiness or temperature-dependent viscosity change the solution.
+
+## 8. What computation must preserve
+
+Numerical methods approximate the differential balances on a mesh. In finite volume, each cell stores a volume average; face fluxes are shared between neighboring cells, so internal mass, momentum and energy transfers cancel pairwise. This makes conservation a structural advantage, provided fluxes, source terms and boundary conditions are implemented consistently. Spatial reconstruction and time integration still affect accuracy and stability.
+
+Finite elements multiply equations by test functions and integrate by parts, producing a weak formulation that can handle complex geometry and flexible approximation spaces. For incompressible velocity–pressure problems, the discrete spaces must satisfy a suitable stability condition (such as the inf-sup/LBB condition) or use a justified stabilization; otherwise nonphysical pressure modes may appear. Finite-volume and finite-element methods are families, not guarantees of accuracy by name alone.
+

@@ -8,6 +8,7 @@ category: "Example note"
 date: 2026-12-27
 author: Example content
 permalink: /nio/notes-on-heat-transfer/
+thumbnail: /pages/nio/posts/notes-on-heat-transfer/assets/images/illustration.svg
 ---
 
 This is **sample educational content** showing how a short NIO note can explain a physical model. It is not a report of Yusuf’s experiment or research results.

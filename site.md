@@ -17,7 +17,7 @@ nav_items:
   - label: Projects
     url: /projects.html
     key: projects
-  - label: NIO
+  - label: Posts
     url: /nio.html
     key: nio
   - label: About
@@ -32,8 +32,8 @@ research_title: Research — MLS
 research_description: Theoretical and applied research interests in computation, thermal fluids and physical systems.
 projects_title: Projects — MLS
 projects_description: Project notes from Motion, Logic & Structure.
-nio_title: NIO — Note, Idealize & Observe
-nio_description: Notes and ideas from Motion, Logic & Structure.
+nio_title: Posts — MLS
+nio_description: Notes and observations from Motion, Logic & Structure.
 services_title: Services — MLS
 services_description: Services information from Motion, Logic & Structure.
 about_title: About — MLS
@@ -45,13 +45,14 @@ projects_empty_text: Project notes will appear here when published.
 nio_empty_title: No notes published
 nio_empty_text: Notes and ideas will appear here when published.
 post_back_projects: Back to projects
-post_back_nio: Back to NIO
+post_back_nio: Back to Posts
 post_category_label: Category
 post_reading_time_label: min read
 post_date_label: Published
 post_author_label: By
 post_default_author: Ssentongo Yusuf
 post_download_label: Download project files
+article_download_label: Download article (Markdown)
 post_date_format: "%B %-d, %Y"
 post_card_date_format: "%b %-d, %Y"
 ---

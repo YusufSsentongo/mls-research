@@ -1,0 +1,107 @@
+The Navier–Stokes equations describe how a fluid's mass and momentum move under pressure, viscous stresses and external forces. They are not a single formula valid for every material and scale: conservation laws become a particular flow model only after constitutive assumptions, thermodynamic closure, initial data and boundary conditions are supplied. This distinction is essential in thermal-fluid and energy applications, where density changes, heat transfer and material properties may matter as much as velocity.
+
+The sketch shows the balance behind a familiar benchmark: pressure drives fluid through a channel, viscosity transfers momentum toward stationary walls, and no-slip fixes the velocity there.
+
+<figure>
+  <img src="https://yusufssentongo.github.io/mls-research/pages/nio/posts/navier-stokes-equations/assets/images/illustration.svg" alt="A pressure-driven channel flow between stationary walls, with a parabolic velocity profile that is zero at each wall and largest at the centreline." loading="lazy">
+  <figcaption>Pressure work drives the flow; viscous stress redistributes momentum and enforces the wall boundary condition.</figcaption>
+</figure>
+
+## 1. From a moving fluid to local balances
+
+Let \(\rho(\mathbf{x},t)\) be mass per volume, \(\mathbf{u}(\mathbf{x},t)\) velocity, \(p\) thermodynamic pressure, and \(\boldsymbol{\sigma}\) the Cauchy stress tensor. A material volume moves with the fluid. Its mass cannot change, while its momentum changes through surface tractions and body forces. Applying the transport theorem to these integral statements and using the divergence theorem yields the local conservation equations.
+
+For a fixed control volume \(V\) with boundary \(\partial V\) and outward normal \(\mathbf{n}\), mass conservation reads
+
+$$
+\frac{d}{dt}\int_V \rho\,dV + \int_{\partial V}\rho\mathbf{u}\cdot\mathbf{n}\,dA=0.
+$$
+
+Because this holds for arbitrary \(V\), the differential form is
+
+$$
+\frac{\partial \rho}{\partial t}+\nabla\cdot(\rho\mathbf{u})=0,
+\qquad\text{or equivalently}\qquad
+\frac{D\rho}{Dt}+\rho\nabla\cdot\mathbf{u}=0,
+$$
+
+where \(D/Dt=\partial_t+\mathbf{u}\cdot\nabla\) follows a fluid parcel. The equation says density changes along a parcel precisely when its motion expands or compresses its volume.
+
+Let \(\mathbf{b}\) denote body force per unit mass (for example, gravitational acceleration). Linear momentum balance over \(V\), followed by the same localization, gives
+
+$$
+\frac{\partial(\rho\mathbf{u})}{\partial t}
++\nabla\cdot(\rho\mathbf{u}\otimes\mathbf{u})
+=\nabla\cdot\boldsymbol{\sigma}+\rho\mathbf{b}.
+$$
+
+Using mass conservation, this becomes the material-acceleration form
+
+$$
+\rho\frac{D\mathbf{u}}{Dt}=\nabla\cdot\boldsymbol{\sigma}+\rho\mathbf{b}.
+$$
+
+The left side is inertia per unit volume; the right side is the net force per unit volume. These balances are general continuum statements. They do not yet specify how the fluid responds to deformation—that information enters through a constitutive law for stress.
+
+## 2. Newtonian stress and the momentum equation
+
+In a simple fluid, stress is separated into isotropic pressure and a viscous part:
+
+$$
+\boldsymbol{\sigma}=-p\mathbf{I}+\boldsymbol{\tau}.
+$$
+
+The minus sign reflects the convention that positive pressure is compressive. For an isotropic Newtonian fluid, viscous stress is linear in the rate of deformation
+
+$$
+\mathbf{D}=\frac{1}{2}\left(\nabla\mathbf{u}+\nabla\mathbf{u}^{T}\right):
+\qquad
+\boldsymbol{\tau}=2\mu\mathbf{D}+\lambda(\nabla\cdot\mathbf{u})\mathbf{I}.
+$$
+
+Here \(\mu\ge 0\) is dynamic shear viscosity and \(\lambda\) is the second viscosity coefficient; the coefficients can depend on temperature, pressure or composition. The symmetric gradient is used because rigid-body rotation does not create viscous deformation. In three dimensions the bulk viscosity is \(\zeta=\lambda+2\mu/3\). Setting \(\zeta=0\) is the Stokes hypothesis, an extra approximation rather than a universal identity.
+
+Substitution into momentum conservation gives the compressible Newtonian momentum equation:
+
+$$
+\frac{\partial(\rho\mathbf{u})}{\partial t}
++\nabla\cdot(\rho\mathbf{u}\otimes\mathbf{u})
+=-\nabla p+\nabla\cdot\left[2\mu\mathbf{D}+\lambda(\nabla\cdot\mathbf{u})\mathbf{I}\right]+\rho\mathbf{b}.
+$$
+
+This divergence-of-stress form remains appropriate when viscosity varies in space. If \(\mu\) and \(\lambda\) are constant, it can also be written
+
+$$
+\rho\frac{D\mathbf{u}}{Dt}
+=-\nabla p+\mu\nabla^2\mathbf{u}
++(\lambda+\mu)\nabla(\nabla\cdot\mathbf{u})+\rho\mathbf{b}.
+$$
+
+A frequently used incompressible, constant-density, constant-viscosity model is
+
+$$
+\nabla\cdot\mathbf{u}=0,
+\qquad
+\rho\left(\frac{\partial\mathbf{u}}{\partial t}+\mathbf{u}\cdot\nabla\mathbf{u}\right)
+=-\nabla p+\mu\nabla^2\mathbf{u}+\rho\mathbf{b}.
+$$
+
+With kinematic viscosity \(\nu=\mu/\rho\), division by constant \(\rho\) gives acceleration terms and \(-\nabla p/\rho+\nu\nabla^2\mathbf{u}+\mathbf b\). The Laplacian simplification relies on constant viscosity and zero divergence. With variable viscosity, retain \(\nabla\cdot(2\mu\mathbf D)\); it is generally not just \(\mu\nabla^2\mathbf u\).
+
+## 3. Compressible and incompressible are different closures
+
+In a compressible flow, density is an evolving unknown and pressure generally depends on thermodynamic state. Mass and momentum alone are not a closed model: one needs an equation of state (for an ideal gas, for example, \(p=\rho R T\)) and usually a thermal-energy equation to determine temperature and pressure, together with material-property laws. Sound waves and density changes are part of the dynamics.
+
+Incompressibility means material volumes do not change: \(D\rho/Dt=0\). The continuity equation then implies \(\nabla\cdot\mathbf u=0\). A common case is constant density everywhere and at all times, but incompressible models can also describe variable-density fluids if each parcel retains its density. Such models require appropriate transport and force terms; they are not automatically the constant-density equations above. The Boussinesq approximation, for example, neglects density variation in continuity and most inertia while retaining a small density dependence in buoyancy.
+
+For incompressible flow, pressure is not found from a compressible equation of state. It acts as a constraint force that adjusts the velocity to remain divergence-free. Taking the divergence of the constant-\(\rho\), constant-\(\mu\) momentum equation gives
+
+$$
+\nabla^2p=-\rho\,\nabla\cdot\left[(\mathbf u\cdot\nabla)\mathbf u\right]
++\rho\nabla\cdot\mathbf b,
+$$
+
+where \(\nabla\cdot\partial_t\mathbf u=0\) and \(\nabla\cdot\nabla^2\mathbf u=0\). Boundary conditions for this pressure equation follow from the momentum and velocity boundary data; pressure is determined only up to an additive constant when only its gradient matters. This elliptic, domain-wide coupling is why pressure cannot be updated as a purely local thermodynamic variable in an incompressible solver.
+
+## 4. Initial and boundary data are part of the model
+
