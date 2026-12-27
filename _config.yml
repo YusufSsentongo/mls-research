@@ -1,0 +1,11 @@
+title: MLS — Motion, Logic & Structure
+baseurl: /mls-research
+url: ""
+markdown: kramdown
+permalink: pretty
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
