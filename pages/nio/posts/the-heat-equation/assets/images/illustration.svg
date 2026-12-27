@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-label="Conceptual diagram of conductive heat flow and a thermal profile spreading over time">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e87952"/>
+      <stop offset="0.42" stop-color="#f4c58b"/>
+      <stop offset="1" stop-color="#a9d8df"/>
+    </linearGradient>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf3"/>
+      <stop offset="1" stop-color="#f1f7f8"/>
+    </linearGradient>
+    <linearGradient id="early" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e87952" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#e87952" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="late" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#428a9a" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#428a9a" stop-opacity="0.42"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#344957"/>
+    </marker>
+    <filter id="soft" x="-10%" y="-15%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#193544" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="380" rx="28" fill="url(#wash)"/>
+  <g filter="url(#soft)">
+    <rect x="38" y="48" width="884" height="284" rx="22" fill="#ffffff"/>
+  </g>
+  <g>
+    <rect x="78" y="101" width="366" height="104" rx="12" fill="url(#field)"/>
+    <path d="M78 113 Q78 101 90 101 H432 Q444 101 444 113" fill="none" stroke="#ffffff" stroke-opacity="0.62" stroke-width="2"/>
+    <path d="M78 194 Q78 205 90 205 H432 Q444 205 444 194" fill="none" stroke="#263e4b" stroke-opacity="0.16" stroke-width="2"/>
+    <path d="M105 153 H174 M191 153 H260 M277 153 H346 M363 153 H416" fill="none" stroke="#344957" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <circle cx="112" cy="126" r="5" fill="#fff1d9" opacity="0.75"/>
+    <circle cx="152" cy="181" r="4" fill="#fff1d9" opacity="0.65"/>
+    <circle cx="233" cy="124" r="4" fill="#ffffff" opacity="0.55"/>
+    <circle cx="323" cy="183" r="5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="402" cy="126" r="4" fill="#ffffff" opacity="0.65"/>
+  </g>
+  <g>
+    <path d="M502 256 H866" stroke="#728793" stroke-width="2" stroke-linecap="round"/>
+    <path d="M510 256 V92" stroke="#728793" stroke-width="2" stroke-linecap="round"/>
+    <path d="M528 254 C592 254 625 247 650 220 C674 192 687 132 703 105 C718 132 731 192 755 220 C780 247 813 254 852 254 L852 256 L528 256 Z" fill="url(#early)"/>
+    <path d="M528 254 C572 254 604 246 632 229 C660 211 679 179 703 160 C727 179 746 211 774 229 C802 246 829 254 852 254 L852 256 L528 256 Z" fill="url(#late)"/>
+    <path d="M528 254 C592 254 625 247 650 220 C674 192 687 132 703 105 C718 132 731 192 755 220 C780 247 813 254 852 254" fill="none" stroke="#d96f4f" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M528 254 C572 254 604 246 632 229 C660 211 679 179 703 160 C727 179 746 211 774 229 C802 246 829 254 852 254" fill="none" stroke="#438b99" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M567 290 H806" stroke="#344957" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <circle cx="703" cy="105" r="4" fill="#d96f4f"/>
+    <circle cx="703" cy="160" r="4" fill="#438b99"/>
+  </g>
+  <path d="M466 104 V276" stroke="#e4ebed" stroke-width="2" stroke-dasharray="4 8"/>
+</svg>
