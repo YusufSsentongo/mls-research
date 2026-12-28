@@ -1,0 +1,17 @@
+(() => {
+  "use strict";
+  const canvas=document.getElementById("game"),ctx=canvas.getContext("2d"),status=document.getElementById("status");
+  const keys=new Set(),player={x:55,y:165,size:22,speed:220},hazard={x:320,y:180,radius:17,phase:0};
+  const spots=[{x:140,y:60},{x:265,y:295},{x:430,y:75},{x:540,y:250},{x:350,y:175}];
+  let coins=[],score=0,lastTime=null,ended=false,lastMessage="";
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function say(s){if(s!==lastMessage){status.textContent=s;lastMessage=s;}}
+  function reset(){player.x=55;player.y=165;hazard.phase=0;coins=spots.map(p=>({...p,r:9,collected:false}));score=0;ended=false;lastTime=null;say("Coins: 0 of 5. Game ready.");draw();}
+  function hit(c,p){const x=clamp(c.x,p.x,p.x+p.size),y=clamp(c.y,p.y,p.y+p.size);return (c.x-x)**2+(c.y-y)**2<=c.radius**2;}
+  function update(dt){if(ended)return;let dx=Number(keys.has("ArrowRight")||keys.has("d")||keys.has("D"))-Number(keys.has("ArrowLeft")||keys.has("a")||keys.has("A"));let dy=Number(keys.has("ArrowDown")||keys.has("s")||keys.has("S"))-Number(keys.has("ArrowUp")||keys.has("w")||keys.has("W"));if(dx&&dy){dx*=Math.SQRT1_2;dy*=Math.SQRT1_2;}player.x=clamp(player.x+dx*player.speed*dt,0,canvas.width-player.size);player.y=clamp(player.y+dy*player.speed*dt,0,canvas.height-player.size);hazard.phase+=dt;hazard.x=320+Math.sin(hazard.phase*1.45)*210;hazard.y=180+Math.cos(hazard.phase*1.05)*95;for(const c of coins)if(!c.collected&&hit(c,player)){c.collected=true;score++;}if(hit(hazard,player)){ended=true;say(`Hit the obstacle. Coins: ${score} of 5. Restart to try again.`);}else if(score===coins.length){ended=true;say("You collected all five coins. You win! Restart to play again.");}else say(`Coins: ${score} of 5. Keep going.`);}
+  function draw(){ctx.fillStyle="#17252f";ctx.fillRect(0,0,640,360);ctx.strokeStyle="#2d4656";ctx.lineWidth=1;for(let x=0;x<=640;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,360);ctx.stroke();}for(let y=0;y<=360;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(640,y);ctx.stroke();}for(const c of coins)if(!c.collected){ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,Math.PI*2);ctx.fillStyle="#e9c46a";ctx.fill();ctx.strokeStyle="#fff0b2";ctx.stroke();}ctx.beginPath();ctx.arc(hazard.x,hazard.y,hazard.radius,0,Math.PI*2);ctx.fillStyle="#e76f51";ctx.fill();ctx.fillStyle="#53b7e8";ctx.fillRect(player.x,player.y,player.size,player.size);ctx.strokeStyle="#d9f2ff";ctx.lineWidth=2;ctx.strokeRect(player.x,player.y,player.size,player.size);}
+  function frame(t){if(lastTime===null)lastTime=t;const dt=Math.min((t-lastTime)/1000,.05);lastTime=t;update(dt);draw();requestAnimationFrame(frame);}
+  window.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();keys.add(e.key);});window.addEventListener("keyup",e=>keys.delete(e.key));window.addEventListener("blur",()=>keys.clear());
+  document.querySelectorAll("[data-dir]").forEach(b=>{const k={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId);});const stop=()=>keys.delete(k);b.addEventListener("pointerup",stop);b.addEventListener("pointercancel",stop);b.addEventListener("lostpointercapture",stop);});
+  document.getElementById("restart").addEventListener("click",reset);reset();requestAnimationFrame(frame);
+})();
