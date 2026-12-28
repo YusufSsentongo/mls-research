@@ -1,0 +1,3 @@
+.site-header .brand-copy .brand-title {
+  font-size: calc(var(--lead-font-size) + .08rem);
+}

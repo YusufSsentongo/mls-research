@@ -16,9 +16,10 @@
   <title>{{ page_title | escape }}</title>
   <meta name="description" content="{{ page_description | default: cfg.site_description | escape }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/header-brand.css' | relative_url }}">
   {% if page.nav_key == 'nio' or page.nav_key == 'projects' %}<script defer src="{{ '/assets/js/list-search.js' | relative_url }}"></script>{% endif %}
   {% if page.is_post %}
-  <script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"], ["\\[", "\\]"]] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [[String.fromCharCode(92) + "(", String.fromCharCode(92) + ")"]], displayMath: [["$$", "$$"], [String.fromCharCode(92) + "[", String.fromCharCode(92) + "]"]] } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
   {% endif %}
 </head>
