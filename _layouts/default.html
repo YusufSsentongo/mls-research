@@ -17,6 +17,7 @@
   <meta name="description" content="{{ page_description | default: cfg.site_description | escape }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/header-brand.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/header-search.css' | relative_url }}">
   {% if page.nav_key == 'nio' or page.nav_key == 'projects' %}<script defer src="{{ '/assets/js/list-search.js' | relative_url }}"></script>{% endif %}
   {% if page.is_post %}
   <script>window.MathJax = { tex: { inlineMath: [[String.fromCharCode(92) + "(", String.fromCharCode(92) + ")"]], displayMath: [["$$", "$$"], [String.fromCharCode(92) + "[", String.fromCharCode(92) + "]"]] } };</script>
@@ -28,12 +29,23 @@
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="{{ cfg.home_url | relative_url }}" aria-label="{{ cfg.site_name | escape }} — {{ cfg.site_descriptor | escape }}">
-        <span class="brand-mark">{{ cfg.logo_label | escape }}</span>
+        <span class="brand-mark" aria-hidden="true">{{ cfg.logo_label | escape }}</span>
         <span class="brand-copy"><span class="brand-title">{{ cfg.site_descriptor | escape }}</span></span>
       </a>
-      <nav class="site-nav" aria-label="{{ cfg.main_nav_label | escape }}">
-        {% for item in cfg.nav_items %}<a href="{{ item.url | relative_url }}"{% if page.nav_key == item.key or page.is_post and page.kind == 'writing' and item.key == 'nio' or page.is_post and page.kind != 'writing' and item.key == 'projects' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>{% endfor %}
-      </nav>
+      <div class="header-tools">
+        <nav class="site-nav" aria-label="{{ cfg.main_nav_label | escape }}">
+          {% for item in cfg.nav_items %}<a href="{{ item.url | relative_url }}"{% if page.nav_key == item.key or page.is_post and page.kind == 'writing' and item.key == 'nio' or page.is_post and page.kind != 'writing' and item.key == 'projects' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>{% endfor %}
+        </nav>
+        <form class="header-search" action="{{ '/search/' | relative_url }}" method="get" role="search">
+          <label class="visually-hidden" for="header-search-input">{{ cfg.header_search_label | default: 'Search the site' | escape }}</label>
+          <input id="header-search-input" name="q" type="search" placeholder="{{ cfg.header_search_placeholder | default: 'Search' | escape }}" autocomplete="off">
+          <button type="submit" aria-label="{{ cfg.header_search_label | default: 'Search the site' | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.3 4.3"/></svg></button>
+        </form>
+        <details class="header-menu">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>{{ cfg.header_menu_label | default: 'Menu' | escape }}</span></summary>
+          <nav class="header-menu-panel" aria-label="{{ cfg.main_nav_label | escape }}">{% for item in cfg.nav_items %}<a href="{{ item.url | relative_url }}">{{ item.label | escape }}</a>{% endfor %}</nav>
+        </details>
+      </div>
     </div>
   </header>
   <main id="main" class="main-content">{{ content | markdownify }}</main>
