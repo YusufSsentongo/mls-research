@@ -14,13 +14,13 @@ thumbnail: /pages/projects/projects/introduction-to-game-development-html5-javas
 This page accompanies a **small educational demo**, not a claim of a completed research project or measured results. The browser game uses Canvas drawing and plain JavaScript: move a blue square, collect five gold coins, and avoid a red obstacle that follows a smooth path.
 
 <figure class="post-figure">
-  <img src="{{ /pages/projects/projects/introduction-to-game-development-html5-javascript/assets/images/game-controller.svg | relative_url }}" alt="Simple retro game-controller icon, used as an illustrative thumbnail rather than a screenshot of the demo">
+  <img src="{{ "/pages/projects/projects/introduction-to-game-development-html5-javascript/assets/images/game-controller.svg" | relative_url }}" alt="Simple retro game-controller icon, used as an illustrative thumbnail rather than a screenshot of the demo">
   <figcaption class="image-credit">Illustrative controller icon, not a screenshot of the demo: IDV (edit of Open Clip Art Library artist isaiah658), <a href="https://commons.wikimedia.org/wiki/File:Video-Game-Controller-Icon-IDV-edit.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption>
 </figure>
 
 ## Try the demo
 
-[Open Coin Trail, the playable HTML5 demo]({{ /pages/projects/projects/introduction-to-game-development-html5-javascript/demo/ | relative_url }}) (keyboard: arrow keys or W/A/S/D; touch: on-screen direction buttons). Restart is available on the game page. The game reports score and outcome in text as well as drawing the board.
+[Open Coin Trail, the playable HTML5 demo]({{ "/pages/projects/projects/introduction-to-game-development-html5-javascript/demo/" | relative_url }}) (keyboard: arrow keys or W/A/S/D; touch: on-screen direction buttons). Restart is available on the game page. The game reports score and outcome in text as well as drawing the board.
 
 ## What the example demonstrates
 
