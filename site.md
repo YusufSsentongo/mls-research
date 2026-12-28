@@ -10,6 +10,8 @@ logo_label: MLS
 home_url: /
 skip_label: Skip to content
 main_nav_label: Main navigation
+header_contact_label: Contacts
+header_contact_url: /contact.html
 nav_items:
   - label: Home
     url: /

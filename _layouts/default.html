@@ -43,7 +43,7 @@
         </form>
         <details class="header-menu">
           <summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>{{ cfg.header_menu_label | default: 'Menu' | escape }}</span></summary>
-          <nav class="header-menu-panel" aria-label="{{ cfg.main_nav_label | escape }}">{% for item in cfg.nav_items %}<a href="{{ item.url | relative_url }}">{{ item.label | escape }}</a>{% endfor %}</nav>
+          <nav class="header-menu-panel" aria-label="{{ cfg.main_nav_label | escape }}">{% for item in cfg.nav_items %}<a href="{{ item.url | relative_url }}">{{ item.label | escape }}</a>{% endfor %}<a href="{{ cfg.header_contact_url | relative_url }}">{{ cfg.header_contact_label | escape }}</a></nav>
         </details>
       </div>
     </div>
@@ -54,7 +54,6 @@
       <span class="brand-mark">{{ cfg.logo_label | escape }}</span>
       <span class="brand-copy"><span class="brand-title">{{ cfg.site_descriptor | escape }}</span></span>
     </div>
-    <a class="footer-email" href="mailto:{{ cfg.contact_email | escape }}">{{ cfg.contact_email | escape }}</a>
   </footer>
 </body>
 </html>
