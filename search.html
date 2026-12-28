@@ -1,0 +1,87 @@
+---
+layout: default
+title: Search
+permalink: /search/
+---
+
+<h1>Search</h1>
+<div class="entry-search">
+  <form action="{{ "/search/" | relative_url }}" method="get" role="search">
+    <label for="site-search-query">Search the site</label>
+    <input id="site-search-query" type="search" name="q" autocomplete="off" placeholder="Type a title, topic or keyword">
+    <button type="submit">Search</button>
+  </form>
+</div>
+<p id="site-search-status" class="entry-search-empty" role="status" aria-live="polite">Enter a word or phrase to search this site.</p>
+<div class="entry-list" id="site-search-results" aria-live="polite"></div>
+
+<textarea id="site-search-index" hidden aria-hidden="true">[
+{% assign search_comma = "" %}
+{% for entry in site.pages %}{% if entry.is_post == true or entry.nav_key == "home" or entry.nav_key == "research" or entry.nav_key == "projects" or entry.nav_key == "nio" or entry.nav_key == "about" %}{% capture search_text %}{{ entry.description }} {{ entry.excerpt }} {{ entry.content }}{% endcapture %}{{ search_comma }}{"title":{{ entry.title | default: entry.name | jsonify | escape }},"url":{{ entry.url | relative_url | jsonify | escape }},"text":{{ search_text | markdownify | strip_html | normalize_whitespace | jsonify | escape }}}{% assign search_comma = "," %}{% endif %}{% endfor %}
+]</textarea>
+<script>
+(function () {
+  var input = document.getElementById("site-search-query");
+  var status = document.getElementById("site-search-status");
+  var results = document.getElementById("site-search-results");
+  var index = document.getElementById("site-search-index");
+  var documents;
+
+  try {
+    documents = JSON.parse(index.value);
+  } catch (error) {
+    status.textContent = "Search is temporarily unavailable.";
+    return;
+  }
+
+  var query = (new URLSearchParams(window.location.search).get("q") || "").trim();
+  input.value = query;
+  if (!query) {
+    status.textContent = "Enter a word or phrase to search this site.";
+    return;
+  }
+
+  var needle = query.toLocaleLowerCase();
+  var matches = documents.filter(function (record) {
+    return (String(record.title || "") + " " + String(record.text || "")).toLocaleLowerCase().indexOf(needle) !== -1;
+  });
+
+  status.textContent = matches.length === 1 ? "1 result" : matches.length + " results";
+  if (!matches.length) {
+    status.textContent = "No results for “" + query + "”.";
+    return;
+  }
+
+  matches.forEach(function (record) {
+    var path = String(record.url || "");
+    if (path.charAt(0) !== "/" || path.slice(0, 2) === "//") return;
+
+    var item = document.createElement("article");
+    item.className = "entry-card";
+    var copy = document.createElement("div");
+    copy.className = "entry-card-copy";
+    var heading = document.createElement("h2");
+    var link = document.createElement("a");
+    link.href = path;
+    link.textContent = String(record.title || "Untitled page");
+    heading.appendChild(link);
+    copy.appendChild(heading);
+
+    var body = String(record.text || "").replace(/\s+/g, " ").trim();
+    if (body) {
+      var lowerBody = body.toLocaleLowerCase();
+      var matchAt = lowerBody.indexOf(needle);
+      var start = matchAt > 100 ? matchAt - 80 : 0;
+      var end = Math.min(body.length, start + 220);
+      var excerpt = (start > 0 ? "…" : "") + body.slice(start, end) + (end < body.length ? "…" : "");
+      var description = document.createElement("p");
+      description.className = "entry-card-description";
+      description.textContent = excerpt;
+      copy.appendChild(description);
+    }
+
+    item.appendChild(copy);
+    results.appendChild(item);
+  });
+})();
+</script>
