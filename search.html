@@ -17,7 +17,7 @@ permalink: /search/
 
 <textarea id="site-search-index" hidden aria-hidden="true">[
 {% assign search_comma = "" %}
-{% for entry in site.pages %}{% if entry.is_post == true or entry.nav_key == "home" or entry.nav_key == "research" or entry.nav_key == "projects" or entry.nav_key == "nio" or entry.nav_key == "about" %}{% capture search_text %}{{ entry.description }} {{ entry.excerpt }} {{ entry.content }}{% endcapture %}{{ search_comma }}{"title":{{ entry.title | default: entry.name | jsonify }},"url":{{ entry.url | relative_url | jsonify }},"text":{{ search_text | markdownify | strip_html | normalize_whitespace | jsonify }}}{% assign search_comma = "," %}{% endif %}{% endfor %}
+{% for entry in site.pages %}{% if entry.is_post == true or entry.nav_key == "home" or entry.nav_key == "research" or entry.nav_key == "projects" or entry.nav_key == "nio" or entry.nav_key == "about" %}{% capture search_text %}{{ entry.description }} {{ entry.excerpt }} {{ entry.content }}{% endcapture %}{{ search_comma }}{"title":{{ entry.title | default: entry.name | jsonify | escape }},"url":{{ entry.url | relative_url | jsonify | escape }},"text":{{ search_text | markdownify | strip_html | normalize_whitespace | jsonify | escape }}}{% assign search_comma = "," %}{% endif %}{% endfor %}
 ]</textarea>
 <script>
 (function () {
@@ -42,8 +42,8 @@ permalink: /search/
   }
 
   var needle = query.toLocaleLowerCase();
-  var matches = documents.filter(function (document) {
-    return (String(document.title || "") + " " + String(document.text || "")).toLocaleLowerCase().indexOf(needle) !== -1;
+  var matches = documents.filter(function (record) {
+    return (String(record.title || "") + " " + String(record.text || "")).toLocaleLowerCase().indexOf(needle) !== -1;
   });
 
   status.textContent = matches.length === 1 ? "1 result" : matches.length + " results";
@@ -52,8 +52,8 @@ permalink: /search/
     return;
   }
 
-  matches.forEach(function (document) {
-    var path = String(document.url || "");
+  matches.forEach(function (record) {
+    var path = String(record.url || "");
     if (path.charAt(0) !== "/" || path.slice(0, 2) === "//") return;
 
     var item = document.createElement("article");
@@ -63,11 +63,11 @@ permalink: /search/
     var heading = document.createElement("h2");
     var link = document.createElement("a");
     link.href = path;
-    link.textContent = String(document.title || "Untitled page");
+    link.textContent = String(record.title || "Untitled page");
     heading.appendChild(link);
     copy.appendChild(heading);
 
-    var body = String(document.text || "").replace(/\s+/g, " ").trim();
+    var body = String(record.text || "").replace(/\s+/g, " ").trim();
     if (body) {
       var lowerBody = body.toLocaleLowerCase();
       var matchAt = lowerBody.indexOf(needle);
